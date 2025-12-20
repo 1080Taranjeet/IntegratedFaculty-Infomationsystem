@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${inter.variable} ${poppins.variable} bg-bg-primary text-text-primary`}>
         <Providers>
           <Navbar />
-          <main className="min-h-screen">{children}</main>
+          <main className="max-h-screen">{children}</main>
           {/* Theme Toggle Position */}
           <div className="fixed bottom-6 right-6 z-40">
             <ThemeToggle />

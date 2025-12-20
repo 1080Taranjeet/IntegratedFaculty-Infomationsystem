@@ -163,3 +163,107 @@ html {
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
+@media print {
+  /* Hide everything except the PDF content */
+  body * {
+    visibility: hidden;
+  }
+  
+  #pdf-content,
+  #pdf-content * {
+    visibility: visible;
+  }
+  
+  #pdf-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+  
+  /* Remove backgrounds and shadows for better printing */
+  .bg-gradient-to-r,
+  .shadow-lg,
+  .shadow-xl {
+    box-shadow: none !important;
+    background: white !important;
+  }
+  
+  /* Ensure proper page breaks */
+  .break-after {
+    page-break-after: always;
+  }
+  
+  .break-before {
+    page-break-before: always;
+  }
+  
+  .avoid-break {
+    page-break-inside: avoid;
+  }
+  
+  /* Adjust spacing for print */
+  .p-8 {
+    padding: 20px !important;
+  }
+  
+  .space-y-12 > * + * {
+    margin-top: 24px !important;
+  }
+  
+  /* Remove interactive elements */
+  a[href]:after {
+    content: " (" attr(href) ")";
+    font-size: 0.9em;
+    font-weight: normal;
+  }
+  
+  /* Hide action buttons when printing */
+  button,
+  .sticky {
+    display: none !important;
+  }
+}
+
+/* Add these styles for better card animations and effects */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.group:hover .group-hover\:animate-float {
+  animation: float 2s ease-in-out infinite;
+}
+
+/* Custom scrollbar for better UI */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Smooth transitions */
+* {
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}

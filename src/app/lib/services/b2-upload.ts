@@ -50,7 +50,7 @@ class B2UploadService {
       applicationKeyId: config.accountId,
       applicationKey: config.applicationKey,
     });
-    this.baseUrl = `https://f002.backblazeb2.com/file/${config.bucketName}/`;
+    this.baseUrl = `https://f006.backblazeb2.com/file/${config.bucketName}/`;
   }
 
   private async authorize(): Promise<void> {

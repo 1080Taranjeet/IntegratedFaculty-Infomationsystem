@@ -61,17 +61,17 @@ export default async function middleware(req: NextRequest) {
   const role = (token as any).role;
 
   // === APPROVAL FLOW ===
-  if (pathname.startsWith("/dashboard") && !isApproved) {
+  if (pathname.startsWith("/teacher/") && !isApproved) {
     return NextResponse.redirect(new URL("/auth/pending-approval", req.url));
   }
 
   if (pathname === "/auth/pending-approval" && isApproved) {
-    return NextResponse.redirect(new URL("/dashboard", req.url));
+    return NextResponse.redirect(new URL("/teacher/dashboard", req.url));
   }
 
   // === ADMIN PROTECTION ===
   if (pathname.startsWith("/admin") && role !== "admin") {
-    return NextResponse.redirect(new URL("/dashboard", req.url));
+    return NextResponse.redirect(new URL("/teacher/dashboard", req.url));
   }
 
   return NextResponse.next();
@@ -80,7 +80,7 @@ export default async function middleware(req: NextRequest) {
 // STATIC matcher (important: must be literal)
 export const config = {
   matcher: [
-    "/dashboard/:path*",
+    "/teacher/:path*",
     "/admin/:path*",
     "/auth/pending-approval",
     "/api/users/:path*",
